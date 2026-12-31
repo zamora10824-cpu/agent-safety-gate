@@ -12,6 +12,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@coinbase/cdp-sdk": "^1.65.0",
     "@x402/avm": "^2.35.0",
     "@x402/core": "^2.35.0",
     "@x402/evm": "^2.35.0",

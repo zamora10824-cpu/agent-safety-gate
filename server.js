@@ -1,6 +1,7 @@
 import express from "express";
 import { paymentMiddleware } from "@x402/express";
 import { x402ResourceServer, HTTPFacilitatorClient } from "@x402/core/server";
+import { createCdpFacilitatorClient } from "@coinbase/cdp-sdk/x402";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
 
 const app = express();
@@ -8,12 +9,11 @@ app.use(express.json({ limit: "1mb" }));
 
 const PORT = process.env.PORT || 3000;
 const payTo = process.env.X402_PAY_TO;
-const facilitatorUrl = process.env.FACILITATOR_URL || "https://x402.org/facilitator";
 const network = process.env.NETWORK || "eip155:84532";
 const publicUrl = process.env.PUBLIC_URL || `http://localhost:${PORT}`;
 if (!payTo) throw new Error("Set X402_PAY_TO in .env");
 
-const facilitatorClient = new HTTPFacilitatorClient({ url: facilitatorUrl });
+const facilitatorClient = createCdpFacilitatorClient();
 const resourceServer = new x402ResourceServer(facilitatorClient)
   .register(network, new ExactEvmScheme());
 
